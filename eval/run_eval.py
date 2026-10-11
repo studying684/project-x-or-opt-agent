@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from opt_agent.agent import repair                        # noqa: E402
 from opt_agent.builder import solve                       # noqa: E402
 from opt_agent.grounding import check_grounding          # noqa: E402
+from opt_agent.bridge import parse_bridge                  # noqa: E402
 from opt_agent.parsers import parse_llm                  # noqa: E402
 from opt_agent.rule_parser import parse_rule             # noqa: E402
 from opt_agent.schema import ProblemSpec, objective_value  # noqa: E402
@@ -73,6 +74,10 @@ def eval_parsing(items, backend: str) -> tuple[list[dict], dict]:
         t0 = time.perf_counter()
         if backend == "llm":
             pr = parse_llm(it.text)
+        elif backend == "bridge":
+            # 带 item_id：每次调用的原始回复落盘 results/bridge_raw/，
+            # 于是"撞额度就断"变成"跑到哪步留到哪步"，重跑命中缓存也不再烧额度。
+            pr = parse_bridge(it.text, item_id=it.id)
         elif backend == "rule":
             pr = parse_rule(it.text)
         else:
@@ -93,8 +98,18 @@ def eval_parsing(items, backend: str) -> tuple[list[dict], dict]:
                 rec["blocked_by_validator"] = bool(v.blocking_codes)
             g = check_grounding(pr.spec, it.text)
             rec["grounding_flags"] = [i.code for i in g.issues]
-        lat.append(time.perf_counter() - t0)
+        # 延迟口径：真调后端要用 pr.latency_sec。用 harness 自己圈的墙上时间会骗人 ——
+        # bridge 命中 results/bridge_raw/ 缓存时那一圈只有十几毫秒，
+        # 拿它报出去就成了"LLM 解析 18ms"，而真实一发是 140s。缓存记录里存的
+        # 是首次真实调用的耗时，所以重跑不改变延迟数字。
+        lat.append(pr.latency_sec if backend in ("llm", "bridge") and pr.latency_sec
+                   else time.perf_counter() - t0)
         per.append(rec)
+        if backend != "rule":
+            # 非确定性后端要逐题打点：一批要跑一个多小时，没有进度流水就无从判断它是活着还是卡死
+            print(f"  [{len(per):3d}/{len(items)}] {it.id} {it.family:9s} parsed={pr.ok} "
+                  f"model_ok={rec['model_ok']} obj={rec['obj_parsed']} ref={rec['obj_ref']} "
+                  f"{round(lat[-1], 1)}s", flush=True)
     return per, lat
 
 
@@ -303,41 +318,73 @@ def eval_injection(items, limit_per_type: int = 25, seed: int = 7) -> tuple[list
 # ============================================================ 主流程
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", default="rule", choices=["rule", "llm", "both"])
+    ap.add_argument("--backend", default="rule", choices=["rule", "llm", "bridge", "both"])
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 题（调试用）")
+    ap.add_argument("--only-families", default="", help="逗号分隔题型族白名单（bridge 补测只跑文法外族）")
+    ap.add_argument("--only-ids", default="", help="逗号分隔题目 id 白名单；族+id 同时给则取交集")
+    ap.add_argument("--skip-injection", action="store_true", help="只跑解析，不重跑注入 harness")
     args = ap.parse_args(argv)
 
     items = build_dataset()
+    if args.only_families:
+        keep = {f.strip() for f in args.only_families.split(",") if f.strip()}
+        items = [it for it in items if it.family in keep]
+    if args.only_ids:
+        # id 白名单：一次调用里混跑"文法外 30 题 + 文法内对照 10 题"。
+        # 分成两次调用会让第二次的 payload[bridge] 覆盖掉第一次的逐题明细，
+        # 所以必须一把跑完，分数才在同一个分母上。
+        keep2 = {i.strip() for i in args.only_ids.split(",") if i.strip()}
+        items = [it for it in items if it.id in keep2]
     if args.limit:
         items = items[:args.limit]
     by_id = {it.id: it for it in items}
     out_dir = Path("results")
     out_dir.mkdir(exist_ok=True)
+    mpath = out_dir / "metrics.json"
 
     payload: dict = {"n_items": len(items), "families": {f: {"n": sum(1 for i in items if i.family == f),
                                                             "rule_parseable": sum(1 for i in items if i.family == f and i.rule_parseable)}
                                                        for f in sorted({i.family for i in items})}}
+    # **增量合并**：metrics.json 是简历数字的唯一证据源。跑 bridge 补测时绝不能把已入库的
+    # rule 分数冲掉；而按题型子集跑时，n_items/families 这两个全量口径也不能被子集值覆盖
+    # —— 分母一变，"70/100"就会莫名其妙变成"70/30"。
+    if mpath.exists():
+        prev = json.loads(mpath.read_text(encoding="utf-8"))
+        for b in ("rule", "llm", "bridge", "injection"):
+            if b in prev:
+                payload.setdefault(b, prev[b])
+        payload["n_items"] = max(payload["n_items"], prev.get("n_items", 0))
+        payload["families"] = prev.get("families", payload["families"])
+        payload["dataset_total"] = {"n_items": prev.get("n_items", 0),
+                                    "families": prev.get("families", {})}
     backends = ["rule", "llm"] if args.backend == "both" else [args.backend]
     for b in backends:
         per, lat = eval_parsing(items, b)
         payload[b] = {"per_item": per, "summary": summarize_parsing(per, by_id),
+                      # 跑分子集要自己声明口径：bridge 只补测文法外题型，
+                      # 不写清楚的话读者会拿它的分数去和 rule 的 100 题分数直接比。
+                      "scored_on": {"n": len(items), "families": sorted({i.family for i in items})},
                       "latency_ms": {"p50": round(statistics.median(lat) * 1000, 2),
                                      "p95": round(statistics.quantiles(lat, n=20)[18] * 1000, 2) if len(lat) >= 2 else None,
                                      "max": round(max(lat) * 1000, 2),
                                      "mean": round(statistics.fmean(lat) * 1000, 2),
                                      "n": len(lat)}}
         print(f"[{b}] 建模成功 {sum(r['model_ok'] for r in per)}/{len(per)}  延迟p50 {payload[b]['latency_ms']['p50']}ms")
-    recs, inj = eval_injection(items)
-    # 逐条注入明细必须落盘：拦截率要能回答"哪一类错、被哪一层、以什么 code 拦下"，
-    # 只留一个百分比等于没留（面试官追问即崩）。
-    inj["records"] = recs
-    payload["injection"] = inj
-    print(f"[injection] 注入 {inj['overall']['注入总数']}  硬拦 {inj['overall']['硬拦截']}  "
-          f"告警 {inj['overall']['告警']}  漏检 {inj['overall']['漏检']}  "
-          f"误报率 {inj['overall']['正确模型误报率_pct']}%")
+    if args.skip_injection:
+        print("[injection] 跳过重跑（--skip-injection），沿用库内既有注入结果")
+    else:
+        recs, inj = eval_injection(items)
+        # 逐条注入明细必须落盘：拦截率要能回答"哪一类错、被哪一层、以什么 code 拦下"，
+        # 只留一个百分比等于没留（面试官追问即崩）。
+        inj["records"] = recs
+        payload["injection"] = inj
+        print(f"[injection] 注入 {inj['overall']['注入总数']}  硬拦 {inj['overall']['硬拦截']}  "
+              f"告警 {inj['overall']['告警']}  漏检 {inj['overall']['漏检']}  "
+              f"误报率 {inj['overall']['正确模型误报率_pct']}%")
 
-    (out_dir / "metrics.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n已写 results/metrics.json（{len(recs)} 条注入记录）")
+    mpath.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n已写 {mpath}（本次跑分后端：{'、'.join(backends)}；"
+          f"注入记录 {len(payload.get('injection', {}).get('records', []))} 条）")
     return 0
 
 
