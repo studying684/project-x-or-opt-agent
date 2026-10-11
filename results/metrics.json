@@ -1474,12 +1474,729 @@
     "求解成功率_pct": 0.0
    }
   },
+  "scored_on": {
+   "n": 100,
+   "families": [
+    "colloq",
+    "demand",
+    "diet",
+    "knapsack",
+    "prod2",
+    "prod2c",
+    "prod3",
+    "transport"
+   ]
+  },
   "latency_ms": {
-   "p50": 1.59,
-   "p95": 35.88,
-   "max": 41.3,
-   "mean": 9.92,
+   "p50": 1.45,
+   "p95": 35.3,
+   "max": 36.2,
+   "mean": 8.38,
    "n": 100
+  }
+ },
+ "bridge": {
+  "per_item": [
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 214.0,
+    "obj_ref": 214.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 70.0,
+    "obj_ref": 70.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 41.125,
+    "obj_ref": 41.125,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-009",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 109.0,
+    "obj_ref": 111.304348,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_OVERREACH",
+     "GROUNDING_INTEGRALITY_OVERREACH"
+    ]
+   },
+   {
+    "id": "prod3-004",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 0.0,
+    "obj_ref": 48.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod3-012",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 125.0,
+    "obj_ref": 125.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "diet-005",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 14.8,
+    "obj_ref": 14.8,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-011",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 20.727273,
+    "obj_ref": 20.727273,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "demand-002",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 198.0,
+    "obj_ref": 198.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-007",
+    "family": "demand",
+    "parsed": false,
+    "err": "回复中找不到 JSON 对象",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 130.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-001",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 151.0,
+    "obj_ref": 151.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-002",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 128.0,
+    "obj_ref": 128.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-003",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 151.0,
+    "obj_ref": 151.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-004",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 93.0,
+    "obj_ref": 93.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-005",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 106.0,
+    "obj_ref": 106.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-006",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 141.0,
+    "obj_ref": 141.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-007",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 140.0,
+    "obj_ref": 140.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-008",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 204.0,
+    "obj_ref": 204.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-009",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 79.0,
+    "obj_ref": 79.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "kp-010",
+    "family": "knapsack",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 87.0,
+    "obj_ref": 87.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "tp-001",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 166.0,
+    "obj_ref": 166.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "tp-002",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 266.0,
+    "obj_ref": 266.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-003",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 820.0,
+    "obj_ref": 820.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "tp-004",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 460.0,
+    "obj_ref": 460.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_SENSE_MISMATCH",
+     "GROUNDING_SENSE_MISMATCH",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "tp-005",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 245.0,
+    "obj_ref": 245.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-006",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 249.0,
+    "obj_ref": 249.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-007",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 382.0,
+    "obj_ref": 382.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "tp-008",
+    "family": "transport",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 231.0,
+    "obj_ref": 231.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_SENSE_MISMATCH"
+    ]
+   },
+   {
+    "id": "cq-001",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 251.0,
+    "obj_ref": 251.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-002",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 1000.0,
+    "obj_ref": 156.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "cq-003",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 144.0,
+    "obj_ref": 144.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-004",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 90.0,
+    "obj_ref": 90.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-005",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": false,
+    "obj_parsed": 136.0,
+    "obj_ref": 136.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-006",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 135.0,
+    "obj_ref": 135.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-007",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 0.0,
+    "obj_ref": 198.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "cq-008",
+    "family": "colloq",
+    "parsed": false,
+    "err": "回复中找不到 JSON 对象",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 80.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-009",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 0.0,
+    "obj_ref": 70.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "cq-010",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 427.0,
+    "blocked_by_validator": true,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "cq-011",
+    "family": "colloq",
+    "parsed": false,
+    "err": "结构校验失败: sense 必须是 ('maximize', 'minimize')，收到 None",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 230.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-012",
+    "family": "colloq",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": 0.0,
+    "obj_ref": 120.0,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   }
+  ],
+  "summary": {
+   "prod2": {
+    "n": 2,
+    "parsed": 2,
+    "solved": 2,
+    "model_ok": 2,
+    "struct_ok": 0,
+    "rule_should": 2,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "prod2c": {
+    "n": 2,
+    "parsed": 2,
+    "solved": 2,
+    "model_ok": 1,
+    "struct_ok": 0,
+    "rule_should": 2,
+    "建模成功率_pct": 50.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "prod3": {
+    "n": 2,
+    "parsed": 2,
+    "solved": 2,
+    "model_ok": 1,
+    "struct_ok": 0,
+    "rule_should": 2,
+    "建模成功率_pct": 50.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "diet": {
+    "n": 2,
+    "parsed": 2,
+    "solved": 2,
+    "model_ok": 2,
+    "struct_ok": 0,
+    "rule_should": 2,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "demand": {
+    "n": 2,
+    "parsed": 1,
+    "solved": 1,
+    "model_ok": 1,
+    "struct_ok": 0,
+    "rule_should": 2,
+    "建模成功率_pct": 50.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "knapsack": {
+    "n": 10,
+    "parsed": 10,
+    "solved": 10,
+    "model_ok": 10,
+    "struct_ok": 0,
+    "rule_should": 0,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "transport": {
+    "n": 8,
+    "parsed": 8,
+    "solved": 8,
+    "model_ok": 8,
+    "struct_ok": 0,
+    "rule_should": 0,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 100.0
+   },
+   "colloq": {
+    "n": 12,
+    "parsed": 10,
+    "solved": 9,
+    "model_ok": 5,
+    "struct_ok": 2,
+    "rule_should": 0,
+    "建模成功率_pct": 41.7,
+    "结构一致率_pct": 16.7,
+    "求解成功率_pct": 90.0
+   }
+  },
+  "scored_on": {
+   "n": 40,
+   "families": [
+    "colloq",
+    "demand",
+    "diet",
+    "knapsack",
+    "prod2",
+    "prod2c",
+    "prod3",
+    "transport"
+   ]
+  },
+  "latency_ms": {
+   "p50": 44566.0,
+   "p95": 126688.6,
+   "max": 140473.0,
+   "mean": 53938.15,
+   "n": 40
   }
  },
  "injection": {
@@ -4324,5 +5041,42 @@
     ]
    }
   ]
+ },
+ "dataset_total": {
+  "n_items": 100,
+  "families": {
+   "colloq": {
+    "n": 12,
+    "rule_parseable": 0
+   },
+   "demand": {
+    "n": 10,
+    "rule_parseable": 10
+   },
+   "diet": {
+    "n": 15,
+    "rule_parseable": 15
+   },
+   "knapsack": {
+    "n": 10,
+    "rule_parseable": 0
+   },
+   "prod2": {
+    "n": 20,
+    "rule_parseable": 20
+   },
+   "prod2c": {
+    "n": 10,
+    "rule_parseable": 10
+   },
+   "prod3": {
+    "n": 15,
+    "rule_parseable": 15
+   },
+   "transport": {
+    "n": 8,
+    "rule_parseable": 0
+   }
+  }
  }
 }
