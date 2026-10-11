@@ -75,3 +75,48 @@ def test_unit_coefficient_is_not_a_phantom_number():
                          "sense": ">=", "rhs": 10.0}]})
     g = check_grounding(spec, text)
     assert "GROUNDING_PHANTOM_NUMBER" not in g.blocking_codes
+
+
+# ------------------------------------------------------ 整数性守恒的反方向
+# 这条检查是 bridge（真实大模型）跑分实测**逼出来的**：prod2c-009 题干「每吨甲利润3元」，
+# 大模型把变量设成 integer，最优值 109.0 而连续参考模型是 111.304。
+# 当时离散性检查只有"原文离散 → 模型必须整数"这一个方向，反向完全静默。
+_MEASURE_TEXT = ("某工厂计划生产甲、乙两种产品。每吨甲利润3元，每吨乙利润5元。"
+                 "原料共有60单位，每吨甲消耗1、每吨乙消耗3；"
+                 "设备工时共有85小时，每吨甲消耗8、每吨乙消耗1。问各产品各生产多少，可使总利润最大？")
+
+
+def _prod2c(var_type: str) -> ProblemSpec:
+    return ProblemSpec.from_dict({
+        "name": "p", "sense": "maximize",
+        "variables": [{"name": "甲", "type": var_type, "lower": 0},
+                      {"name": "乙", "type": var_type, "lower": 0}],
+        "objective": {"甲": 3.0, "乙": 5.0},
+        "constraints": [
+            {"name": "r1", "coefficients": {"甲": 1.0, "乙": 3.0}, "sense": "<=", "rhs": 60.0},
+            {"name": "r2", "coefficients": {"甲": 8.0, "乙": 1.0}, "sense": "<=", "rhs": 85.0}]})
+
+
+def test_sneaky_integerization_on_measure_unit_text_is_flagged():
+    """按吨计量却整数化 = 擅自收紧可行域，必须报警（但只到 warning）。"""
+    g = check_grounding(_prod2c("integer"), _MEASURE_TEXT)
+    hits = [i for i in g.issues if i.code == "GROUNDING_INTEGRALITY_OVERREACH"]
+    assert len(hits) == 2, "两个擅自整数化的变量都该点名"
+    assert g.blocking_codes == [], "整数化可能是题意要的，不许阻断"
+    assert check_grounding(_prod2c("continuous"), _MEASURE_TEXT).issues == []
+
+
+def test_explicit_integer_wording_or_discrete_unit_suppresses_overreach():
+    """原文自己说"必须整数"、或出现离散量词时，不许再报擅自整数化。"""
+    assert [i for i in check_grounding(_prod2c("integer"), _MEASURE_TEXT + "产量必须为整数。").issues
+            if i.code == "GROUNDING_INTEGRALITY_OVERREACH"] == []
+    discrete = _MEASURE_TEXT.replace("每吨", "每件")
+    assert [i for i in check_grounding(_prod2c("integer"), discrete).issues
+            if i.code == "GROUNDING_INTEGRALITY_OVERREACH"] == []
+
+
+def test_no_dataset_reference_model_trips_the_new_warning():
+    """新增检查在 100 道**正确模型**上一律不响 —— 否则"正确模型误报率 0%"就是被自己作弊抬上去的。"""
+    for it in build_dataset():
+        codes = [i.code for i in check_grounding(ProblemSpec.from_dict(it.ref), it.text).issues]
+        assert "GROUNDING_INTEGRALITY_OVERREACH" not in codes, f"{it.id} 的正确模型被新检查误伤"

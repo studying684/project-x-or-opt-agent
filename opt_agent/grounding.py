@@ -39,6 +39,11 @@ from .validator import SEV_BLOCKING, SEV_WARNING, Issue, ValidationReport
 
 # 离散量词：出现这些量词的计数变量，不该是 continuous
 DISCOURSE_TOKENS = "件台箱人辆个套批次顿趟班次台份"
+
+#: 度量单位（连续量纲）：**必须**紧跟在「每」后面才算数 —— "每吨甲消耗1" 说明决策变量按吨计、
+#: 可以取小数；而"设备工时共有85小时"里的"小时"是资源侧量纲，跟变量的整数性无关。
+#: 这个限定不是为了周全，是为了不误伤：不加「每」前缀时 diet 族正确模型会被成片误报。
+MEASURE_UNIT_RE = re.compile(r"每\s*(吨|千克|公斤|斤|升|毫升|米|公里|厘米|平方米|亩|千瓦|度)")
 # 方向关键词 -> 期望的约束 sense
 # 注：<= 这一组刻意收得宽 —— 中文题意里"资源上限"最常写成"共/现有/总计"这类存量词，
 #     而不是直白的"不超过"。实测第一版就是漏了"共"导致"方向写反"漏检（见 git 历史）。
@@ -214,7 +219,15 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
             break
     rep.matched["sense_checked"] = checked
 
-    # ---- 4. 离散性守恒：原文有离散量词，变量却是 continuous 且看起来是计数
+    # ---- 4. 离散性守恒：两个方向都要查
+    # 方向 A（原有）：原文有离散量词，变量却 continuous → 漏了整数性断言。
+    # 方向 B（本次补）：原文只有度量单位（每吨/每千克…）且没出现离散量词，
+    #   变量却是 integer/binary → **模型擅自整数化**。
+    #   这条不是洁癖，是 bridge 跑分实测抓出来的漏检：prod2c-009 题干「每吨甲利润3元」，
+    #   大模型把两个变量设成 integer，最优值 109.0 而参考（连续）是 111.304 ——
+    #   模型自洽、可解、有界，一致性校验全绿，而当时只查方向 A 的忠实性校验**完全静默**。
+    #   只报 warning：整数化在某些题目里是题意要的（"必须整吨装车"），
+    #   纯文本推不出唯一答案时不下阻断结论（与修复环"证据不唯一不动手"同一条纪律）。
     if any(t in text for t in DISCOURSE_TOKENS):
         for v in spec.variables:
             if v.type == "continuous" and v.lower == 0:
@@ -222,6 +235,16 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
                     "GROUNDING_INTEGRALITY_HINT", SEV_WARNING,
                     f"原文出现离散量词，变量 {v.name} 却设为 continuous（计数类量应为 integer）",
                     {"var": v.name}))
+    else:
+        hint = MEASURE_UNIT_RE.search(text)
+        if hint and "整数" not in text:
+            for v in spec.variables:
+                if v.type in ("integer", "binary"):
+                    rep.issues.append(Issue(
+                        "GROUNDING_INTEGRALITY_OVERREACH", SEV_WARNING,
+                        f"原文按度量单位计量（『每{hint.group(1)}…』）且全文无离散量词，"
+                        f"变量 {v.name} 却被设为 {v.type} —— 擅自整数化会压低可行域、改变最优值",
+                        {"var": v.name, "model_type": v.type, "unit": hint.group(1)}))
 
     # ---- 5. 系数-活动锚定：这个数字在原文里到底挂在哪个活动身上
     # 动机是实测数据：注入 harness 里"两活动系数互换"这一类 **25/25 全漏** ——
