@@ -67,6 +67,15 @@ class GroundingReport:
     def passed(self) -> bool:
         return not [i for i in self.issues if i.severity == SEV_BLOCKING]
 
+    @property
+    def blocking_codes(self) -> list[str]:
+        """与 ValidationReport 同口径：调用方不该自己记 severity 常量。"""
+        return [i.code for i in self.issues if i.severity == SEV_BLOCKING]
+
+    @property
+    def warning_codes(self) -> list[str]:
+        return [i.code for i in self.issues if i.severity == SEV_WARNING]
+
 
 def extract_numbers(text: str) -> list[float]:
     """从中文原文抽数字。支持 '1,234' 千分位与小数。"""
@@ -119,8 +128,37 @@ def _locate(text: str, target: float) -> str | None:
     return candidates[0]
 
 
+def _fragments_with(text: str, target: float) -> list[str]:
+    """返回**所有**含该数字的从句。必须全取而不是取第一个：
+    同一数值常挂在不同活动身上（甲耗3、丙也耗3），只看第一句会把正确模型判成张冠李戴。"""
+    return [s for s in _SENT_SPLIT.split(text)
+            if any(abs(n - target) <= 1e-9 for n in extract_numbers(s))]
+
+
+def _num_owners(text: str, var_names: list[str]) -> dict[float, set[str]]:
+    """数字 -> 在原文里**可能**拥有它活动的集合。
+
+    关键是承前省：中文题干常写"每千克甲含蛋白质5克、维生素2克"，用 、 切开后
+    第二从句只剩"维生素2克"，字面上没有主语。早期版本按字面同句判定，
+    把这种省略主语的正确建模判成"张冠李戴"，100 题正确模型误报 9%（diet/knapsack 族）。
+    这里按出现顺序扫描，无主语的从句继承上一个有主语从句的主语。
+    """
+    owners: dict[float, set[str]] = {}
+    cur: str | None = None
+    for frag in _SENT_SPLIT.split(text):
+        named = [v for v in var_names if v in frag]
+        subject = named[0] if named else cur
+        if named:
+            cur = named[0]
+        if subject is None:
+            continue
+        for n in extract_numbers(frag):
+            owners.setdefault(n, set()).add(subject)
+    return owners
+
+
 def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
-    """把模型钉回原文做四组守恒检查。"""
+    """把模型钉回原文做五组守恒检查。"""
     rep = GroundingReport()
     mnums = _model_numbers(spec)
     onums = extract_numbers(text)
@@ -162,8 +200,11 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
             hit = next((h for h in hints if h in sent), None)
             if not hit or cs.sense == expect:
                 continue
-            reversal = {("<=", ">="), (">=", "<=")}
-            hard = frozenset((cs.sense, expect)) in reversal
+            # 方向反转判定：只认 "<=" 与 ">=" 这一对互相反转 = 必然错。
+            # 上一版写成 {(a,b),(b,a)} 再拿 frozenset(...) in 去查，恒为 False，
+            # 于是"必然错的方向反转"被整体降级成告警，硬拦率与误报率两个数字同时失真。
+            # ">=" 与 "==" 之间是合法收紧（产销平衡运输题就是把"需要N"建成 =N），只告警。
+            hard = frozenset((cs.sense, expect)) == frozenset(("<=", ">="))
             rep.issues.append(Issue(
                 "GROUNDING_SENSE_MISMATCH", SEV_BLOCKING if hard else SEV_WARNING,
                 f"约束 {cs.name} 方向可疑：原文『{sent.strip()[:40]}…』含『{hit}』宜为 {expect}，"
@@ -181,4 +222,34 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
                     "GROUNDING_INTEGRALITY_HINT", SEV_WARNING,
                     f"原文出现离散量词，变量 {v.name} 却设为 continuous（计数类量应为 integer）",
                     {"var": v.name}))
+
+    # ---- 5. 系数-活动锚定：这个数字在原文里到底挂在哪个活动身上
+    # 动机是实测数据：注入 harness 里"两活动系数互换"这一类 **25/25 全漏** ——
+    # 互换不改变模型出现的数字**集合**，所以第 1/2 项守恒检查原理上看不见它。
+    # 补的是一层更强的守恒：数字与主语的**邻接关系**也要守恒。
+    # 只有当"含该数字的从句里出现了别的活动名、却没有本活动名"时才报，避免误伤
+    # （例如"维生素2克"这类不带活动主语的从句，无法定位归属，就不判）。
+    var_names = [v.name for v in spec.variables]
+    owners = _num_owners(text, var_names)
+    pairs: list[tuple[str, float]] = list(spec.objective.items())
+    for cs in spec.constraints:
+        pairs.extend(cs.coefficients.items())
+    anchor_checked, anchor_seen = 0, set()
+    for vn, num in pairs:
+        if abs(num - 1.0) <= 1e-9 or num == 0.0 or (vn, num) in anchor_seen:
+            continue
+        cand = owners.get(num)
+        if not cand:
+            continue          # 原文没把这个数绑给任何活动，无法定位归属 -> 不判
+        anchor_seen.add((vn, num))
+        anchor_checked += 1
+        if vn in cand:
+            continue          # 该数确实可能属于本活动
+        rep.issues.append(Issue(
+            "GROUNDING_COEFF_ANCHOR_MISMATCH", SEV_BLOCKING,
+            f"系数 {num} 挂在 {vn} 上，但原文里带 {num} 的句子说的是 {sorted(cand)}（疑似系数张冠李戴）",
+            {"var": vn, "coef": num, "text_says": sorted(cand),
+             "sentences": [f.strip() for f in _fragments_with(text, num)][:3]}))
+    rep.matched["anchor_checked"] = anchor_checked
+    rep.matched["anchor_grounded"] = len(anchor_seen)
     return rep

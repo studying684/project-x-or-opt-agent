@@ -131,7 +131,11 @@ MUTATORS = {
 def mutate(ref: ProblemSpec, kind: str, rng_seed: int) -> tuple[ProblemSpec | None, bool]:
     """在参考模型上注入一类错。返回 (畸形模型, 是否"真改变"了模型)。"""
     import copy
-    d = ref.to_dict()
+    # 必须 deepcopy：ProblemSpec.to_dict() 是浅拷贝，objective/coefficients 这些嵌套 dict
+    # 与 spec 本体共享。上一版直接改 to_dict() 的结果，phantom_var 把 "ZZZ" 写进了**参考模型本身**，
+    # 污染顺着同一个 ref 对象流向后续每一种注入 —— 25 条 bound_drop 因此被误记为"schema 拒收"，
+    # 拦截率虚高。这类跨用例状态泄漏，单条测试永远发现不了，只有跑完看归因分布才会露馅。
+    d = copy.deepcopy(ref.to_dict())
     cons, varsn = d["constraints"], d["variables"]
     if kind == "sense_flip":
         if not cons:
