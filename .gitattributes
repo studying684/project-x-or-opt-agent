@@ -1,0 +1,3 @@
+# 运行日志/证据一律按文本存：PowerShell 的 Tee-Object 默认写 UTF-16LE，
+# git 嗅到 NUL 就判成二进制，证据文件没法逐行 diff。
+*.log text
