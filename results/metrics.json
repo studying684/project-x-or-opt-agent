@@ -1,0 +1,4328 @@
+{
+ "n_items": 100,
+ "families": {
+  "colloq": {
+   "n": 12,
+   "rule_parseable": 0
+  },
+  "demand": {
+   "n": 10,
+   "rule_parseable": 10
+  },
+  "diet": {
+   "n": 15,
+   "rule_parseable": 15
+  },
+  "knapsack": {
+   "n": 10,
+   "rule_parseable": 0
+  },
+  "prod2": {
+   "n": 20,
+   "rule_parseable": 20
+  },
+  "prod2c": {
+   "n": 10,
+   "rule_parseable": 10
+  },
+  "prod3": {
+   "n": 15,
+   "rule_parseable": 15
+  },
+  "transport": {
+   "n": 8,
+   "rule_parseable": 0
+  }
+ },
+ "rule": {
+  "per_item": [
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 214.0,
+    "obj_ref": 214.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 50.0,
+    "obj_ref": 50.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 42.0,
+    "obj_ref": 42.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 65.0,
+    "obj_ref": 65.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 66.0,
+    "obj_ref": 66.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 112.0,
+    "obj_ref": 112.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 37.0,
+    "obj_ref": 37.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 70.0,
+    "obj_ref": 70.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 60.0,
+    "obj_ref": 60.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 228.0,
+    "obj_ref": 228.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 108.0,
+    "obj_ref": 108.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 95.0,
+    "obj_ref": 95.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 100.0,
+    "obj_ref": 100.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 176.0,
+    "obj_ref": 176.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 60.0,
+    "obj_ref": 60.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 81.0,
+    "obj_ref": 81.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 73.0,
+    "obj_ref": 73.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 55.0,
+    "obj_ref": 55.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 161.0,
+    "obj_ref": 161.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 198.0,
+    "obj_ref": 198.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 100.8,
+    "obj_ref": 100.8,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 55.0,
+    "obj_ref": 55.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 41.125,
+    "obj_ref": 41.125,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 89.833333,
+    "obj_ref": 89.833333,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 137.5,
+    "obj_ref": 137.5,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-006",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 57.857143,
+    "obj_ref": 57.857143,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-007",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 116.285714,
+    "obj_ref": 116.285714,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-008",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 80.0,
+    "obj_ref": 80.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-009",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 111.304348,
+    "obj_ref": 111.304348,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod2c-010",
+    "family": "prod2c",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 210.0,
+    "obj_ref": 210.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-001",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 55.0,
+    "obj_ref": 55.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-002",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 120.0,
+    "obj_ref": 120.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-003",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 30.0,
+    "obj_ref": 30.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-004",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 48.0,
+    "obj_ref": 48.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-005",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 84.0,
+    "obj_ref": 84.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-006",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 89.0,
+    "obj_ref": 89.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-007",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 48.0,
+    "obj_ref": 48.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-008",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 51.0,
+    "obj_ref": 51.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-009",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 105.0,
+    "obj_ref": 105.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-010",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 165.0,
+    "obj_ref": 165.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-011",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 80.0,
+    "obj_ref": 80.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-012",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 125.0,
+    "obj_ref": 125.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-013",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 84.0,
+    "obj_ref": 84.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-014",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 96.0,
+    "obj_ref": 96.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "prod3-015",
+    "family": "prod3",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 56.0,
+    "obj_ref": 56.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "diet-001",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 10.928571,
+    "obj_ref": 10.928571,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-002",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 31.756522,
+    "obj_ref": 31.756522,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-003",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 9.1,
+    "obj_ref": 9.1,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-004",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 22.4,
+    "obj_ref": 22.4,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-005",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 14.8,
+    "obj_ref": 14.8,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-006",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 22.652174,
+    "obj_ref": 22.652174,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-007",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 14.666667,
+    "obj_ref": 14.666667,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-008",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 36.9,
+    "obj_ref": 36.9,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-009",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 18.909091,
+    "obj_ref": 18.909091,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-010",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 9.818182,
+    "obj_ref": 9.818182,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-011",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 20.727273,
+    "obj_ref": 20.727273,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-012",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 28.859794,
+    "obj_ref": 28.859794,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-013",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 29.466667,
+    "obj_ref": 29.466667,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-014",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 33.15,
+    "obj_ref": 33.15,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "diet-015",
+    "family": "diet",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 9.9,
+    "obj_ref": 9.9,
+    "blocked_by_validator": false,
+    "grounding_flags": [
+     "GROUNDING_INTEGRALITY_HINT",
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "demand-001",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 256.0,
+    "obj_ref": 256.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-002",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 198.0,
+    "obj_ref": 198.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-003",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 147.0,
+    "obj_ref": 147.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-004",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 186.0,
+    "obj_ref": 186.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-005",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 114.0,
+    "obj_ref": 114.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-006",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 236.0,
+    "obj_ref": 236.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-007",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 130.0,
+    "obj_ref": 130.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-008",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 226.0,
+    "obj_ref": 226.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-009",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 85.0,
+    "obj_ref": 85.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "demand-010",
+    "family": "demand",
+    "parsed": true,
+    "err": "",
+    "solved": true,
+    "model_ok": true,
+    "struct_ok": true,
+    "obj_parsed": 286.0,
+    "obj_ref": 286.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-001",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 151.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-002",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 128.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-003",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 151.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-004",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 93.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-005",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 106.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-006",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 141.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-007",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 140.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-008",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 204.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-009",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 79.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "kp-010",
+    "family": "knapsack",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 87.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-001",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 166.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-002",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 266.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-003",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 820.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-004",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 460.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-005",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 245.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-006",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 249.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-007",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 382.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "tp-008",
+    "family": "transport",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 231.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-001",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 251.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-002",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 156.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-003",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 144.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-004",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 90.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-005",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 136.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-006",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 135.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-007",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 198.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-008",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 80.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-009",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 70.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-010",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 427.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-011",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 230.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   },
+   {
+    "id": "cq-012",
+    "family": "colloq",
+    "parsed": false,
+    "err": "未识别决策变量（找不到'生产X'类声明）",
+    "solved": false,
+    "model_ok": false,
+    "struct_ok": false,
+    "obj_parsed": null,
+    "obj_ref": 120.0,
+    "blocked_by_validator": false,
+    "grounding_flags": []
+   }
+  ],
+  "summary": {
+   "prod2": {
+    "n": 20,
+    "parsed": 20,
+    "solved": 20,
+    "model_ok": 20,
+    "struct_ok": 20,
+    "rule_should": 20,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 100.0,
+    "求解成功率_pct": 100.0
+   },
+   "prod2c": {
+    "n": 10,
+    "parsed": 10,
+    "solved": 10,
+    "model_ok": 10,
+    "struct_ok": 10,
+    "rule_should": 10,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 100.0,
+    "求解成功率_pct": 100.0
+   },
+   "prod3": {
+    "n": 15,
+    "parsed": 15,
+    "solved": 15,
+    "model_ok": 15,
+    "struct_ok": 15,
+    "rule_should": 15,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 100.0,
+    "求解成功率_pct": 100.0
+   },
+   "diet": {
+    "n": 15,
+    "parsed": 15,
+    "solved": 15,
+    "model_ok": 15,
+    "struct_ok": 15,
+    "rule_should": 15,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 100.0,
+    "求解成功率_pct": 100.0
+   },
+   "demand": {
+    "n": 10,
+    "parsed": 10,
+    "solved": 10,
+    "model_ok": 10,
+    "struct_ok": 10,
+    "rule_should": 10,
+    "建模成功率_pct": 100.0,
+    "结构一致率_pct": 100.0,
+    "求解成功率_pct": 100.0
+   },
+   "knapsack": {
+    "n": 10,
+    "parsed": 0,
+    "solved": 0,
+    "model_ok": 0,
+    "struct_ok": 0,
+    "rule_should": 0,
+    "建模成功率_pct": 0.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 0.0
+   },
+   "transport": {
+    "n": 8,
+    "parsed": 0,
+    "solved": 0,
+    "model_ok": 0,
+    "struct_ok": 0,
+    "rule_should": 0,
+    "建模成功率_pct": 0.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 0.0
+   },
+   "colloq": {
+    "n": 12,
+    "parsed": 0,
+    "solved": 0,
+    "model_ok": 0,
+    "struct_ok": 0,
+    "rule_should": 0,
+    "建模成功率_pct": 0.0,
+    "结构一致率_pct": 0.0,
+    "求解成功率_pct": 0.0
+   }
+  },
+  "latency_ms": {
+   "p50": 1.71,
+   "p95": 35.83,
+   "max": 44.96,
+   "mean": 10.98,
+   "n": 100
+  }
+ },
+ "injection": {
+  "by_type": {
+   "sense_flip": {
+    "n": 25,
+    "caught": 25,
+    "warned": 0,
+    "missed": 0,
+    "可修样本": 25,
+    "自恢复": 25,
+    "硬拦截率_pct": 100.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 100.0,
+    "说明": "把某条 <= 约束翻成 >=（模型常仍自洽，只是答非所问）"
+   },
+   "obj_coeff_x10": {
+    "n": 25,
+    "caught": 25,
+    "warned": 0,
+    "missed": 0,
+    "可修样本": 25,
+    "自恢复": 22,
+    "硬拦截率_pct": 100.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 88.0,
+    "说明": "目标系数放大 10 倍（系数抄错的典型形态）"
+   },
+   "coeff_swap": {
+    "n": 25,
+    "caught": 21,
+    "warned": 0,
+    "missed": 4,
+    "可修样本": 21,
+    "自恢复": 21,
+    "硬拦截率_pct": 84.0,
+    "拦或警率_pct": 84.0,
+    "漏检率_pct": 16.0,
+    "自恢复率_pct": 100.0,
+    "说明": "同一约束内两个活动系数互换（张冠李戴）"
+   },
+   "drop_constraint": {
+    "n": 25,
+    "caught": 0,
+    "warned": 25,
+    "missed": 0,
+    "可修样本": 0,
+    "自恢复": 0,
+    "硬拦截率_pct": 0.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 0.0,
+    "说明": "删掉一条约束（整条约束丢失）"
+   },
+   "rhs_sign": {
+    "n": 25,
+    "caught": 25,
+    "warned": 0,
+    "missed": 0,
+    "可修样本": 25,
+    "自恢复": 25,
+    "硬拦截率_pct": 100.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 100.0,
+    "说明": "rhs 取反（单位/方向理解错）"
+   },
+   "integrality_relax": {
+    "n": 25,
+    "caught": 0,
+    "warned": 25,
+    "missed": 0,
+    "可修样本": 0,
+    "自恢复": 0,
+    "硬拦截率_pct": 0.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 0.0,
+    "说明": "integer 降成 continuous（离散性丢失）"
+   },
+   "phantom_var": {
+    "n": 25,
+    "caught": 25,
+    "warned": 0,
+    "missed": 0,
+    "可修样本": 0,
+    "自恢复": 0,
+    "硬拦截率_pct": 100.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 0.0,
+    "说明": "约束引用未声明变量（典型幻觉）"
+   },
+   "bound_drop": {
+    "n": 25,
+    "caught": 11,
+    "warned": 14,
+    "missed": 0,
+    "可修样本": 11,
+    "自恢复": 11,
+    "硬拦截率_pct": 44.0,
+    "拦或警率_pct": 100.0,
+    "漏检率_pct": 0.0,
+    "自恢复率_pct": 100.0,
+    "说明": "去掉非负下界（漏建模）"
+   }
+  },
+  "overall": {
+   "注入总数": 200,
+   "硬拦截": 132,
+   "告警": 64,
+   "漏检": 4,
+   "硬拦截率_pct": 66.0,
+   "拦或警率_pct": 98.0,
+   "可修样本": 107,
+   "自恢复": 104,
+   "自恢复率_pct": 97.2,
+   "平均修复轮次": 1.97,
+   "正确模型误报数": 100,
+   "正确模型误报_blocking": 0,
+   "正确模型误报率_pct": 0.0,
+   "正确模型告警率_pct": 33.0
+  },
+  "records": [
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有83单位』）"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 0,
+    "repaired_clean": true,
+    "recovered": false,
+    "repair_actions": []
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 1.0->5.0, 乙 5.0->1.0"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -83.0 -> 83.0"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-001",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有21单位』）"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 0,
+    "repaired_clean": true,
+    "recovered": false,
+    "repair_actions": []
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 3.0->4.0, 乙 4.0->3.0"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -21.0 -> 21.0"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-002",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有50单位』）"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 30.0 -> 3.0（原文只有 3.0）"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 6.0->4.0, 乙 4.0->6.0"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -50.0 -> 50.0"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-003",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有52单位』）"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 30.0 -> 3.0（原文只有 3.0）"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 4.0->6.0, 乙 6.0->4.0"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -52.0 -> 52.0"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-004",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有33单位』）"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 80.0 -> 8.0（原文只有 8.0）"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 2.0->8.0, 乙 8.0->2.0"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -33.0 -> 33.0"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-005",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有56单位』）"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 80.0 -> 8.0（原文只有 8.0）"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "missed",
+    "layer": "solver",
+    "codes": []
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -56.0 -> 56.0"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-006",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有49单位』）"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 40.0 -> 4.0（原文只有 4.0）"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 7.0->4.0, 乙 4.0->7.0"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -49.0 -> 49.0"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-007",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有53单位』）"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 70.0 -> 7.0（原文只有 7.0）"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 7.0->4.0, 乙 4.0->7.0"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -53.0 -> 53.0"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-008",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有32单位』）"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 120.0 -> 12.0（原文只有 12.0）"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 8.0->6.0, 乙 6.0->8.0"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -32.0 -> 32.0"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-009",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有86单位』）"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 120.0 -> 12.0（原文只有 12.0）"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 3.0->5.0, 乙 5.0->3.0"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -86.0 -> 86.0"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-010",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有63单位』）"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 120.0 -> 12.0（原文只有 12.0）"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 7.0->1.0, 乙 1.0->7.0"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -63.0 -> 63.0"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-011",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有62单位』）"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 80.0 -> 8.0（原文只有 8.0）"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 1.0->6.0, 乙 6.0->1.0"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -62.0 -> 62.0"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-012",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有59单位』）"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 0,
+    "repaired_clean": true,
+    "recovered": false,
+    "repair_actions": []
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "missed",
+    "layer": "solver",
+    "codes": []
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -59.0 -> 59.0"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-013",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有83单位』）"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 100.0 -> 10.0（原文只有 10.0）"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 4.0->6.0, 乙 6.0->4.0"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -83.0 -> 83.0"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-014",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有54单位』）"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 80.0 -> 8.0（原文只有 8.0）"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 5.0->4.0, 乙 4.0->5.0"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -54.0 -> 54.0"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-015",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有21单位』）"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 30.0 -> 3.0（原文只有 3.0）"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "missed",
+    "layer": "solver",
+    "codes": []
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -21.0 -> 21.0"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-016",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有65单位』）"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 80.0 -> 8.0（原文只有 8.0）"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 3.0->7.0, 乙 7.0->3.0"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -65.0 -> 65.0"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-017",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有39单位』）"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 50.0 -> 5.0（原文只有 5.0）"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 8.0->2.0, 乙 2.0->8.0"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -39.0 -> 39.0"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-018",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有78单位』）"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 110.0 -> 11.0（原文只有 11.0）"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 3.0->6.0, 乙 6.0->3.0"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -78.0 -> 78.0"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-019",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有89单位』）"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 90.0 -> 9.0（原文只有 9.0）"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 8.0->4.0, 乙 4.0->8.0"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -89.0 -> 89.0"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2-020",
+    "family": "prod2",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有42单位』）"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 40.0 -> 4.0（原文只有 4.0）"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 5.0->2.0, 乙 2.0->5.0"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -42.0 -> 42.0"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2c-001",
+    "family": "prod2c",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有22单位』）"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 50.0 -> 5.0（原文只有 5.0）"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 6.0->2.0, 乙 2.0->6.0"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -22.0 -> 22.0"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2c-002",
+    "family": "prod2c",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有47单位』）"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 30.0 -> 3.0（原文只有 3.0）"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 8.0->6.0, 乙 6.0->8.0"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -47.0 -> 47.0"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2c-003",
+    "family": "prod2c",
+    "mut": "bound_drop",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_UNBOUNDED"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "补下界(无界回修): 甲 >= 0（原文是产出/用量，本不该取负）"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有77单位』）"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 70.0 -> 7.0（原文只有 7.0）"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "coeff_swap",
+    "outcome": "missed",
+    "layer": "solver",
+    "codes": []
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -77.0 -> 77.0"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2c-004",
+    "family": "prod2c",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "sense_flip",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_SENSE_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "方向回修: res_1 >= -> <=（原文『原料共有75单位』）"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "obj_coeff_x10",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "目标系数 甲: 110.0 -> 11.0（原文只有 11.0）"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "coeff_swap",
+    "outcome": "caught",
+    "layer": "grounding",
+    "codes": [
+     "GROUNDING_COEFF_ANCHOR_MISMATCH",
+     "GROUNDING_COEFF_ANCHOR_MISMATCH"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "系数归属重排 res_1: 甲 8.0->6.0, 乙 6.0->8.0"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "drop_constraint",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_DROPPED_NUMBER"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "rhs_sign",
+    "outcome": "caught",
+    "layer": "validator",
+    "codes": [
+     "MODEL_INFEASIBLE",
+     "GROUNDING_PHANTOM_NUMBER",
+     "GROUNDING_DROPPED_NUMBER"
+    ],
+    "repair_rounds": 1,
+    "repaired_clean": true,
+    "recovered": true,
+    "repair_actions": [
+     "约束 res_1 右端 -75.0 -> 75.0"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "phantom_var",
+    "outcome": "caught",
+    "layer": "schema",
+    "codes": [
+     "SCHEMA_REJECTED"
+    ]
+   },
+   {
+    "id": "prod2c-005",
+    "family": "prod2c",
+    "mut": "bound_drop",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "MISSING_NONNEGATIVITY"
+    ]
+   },
+   {
+    "id": "prod3-001",
+    "family": "prod3",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod3-002",
+    "family": "prod3",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod3-003",
+    "family": "prod3",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod3-004",
+    "family": "prod3",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   },
+   {
+    "id": "prod3-005",
+    "family": "prod3",
+    "mut": "integrality_relax",
+    "outcome": "warned",
+    "layer": "solver",
+    "codes": [
+     "GROUNDING_INTEGRALITY_HINT"
+    ]
+   }
+  ]
+ }
+}

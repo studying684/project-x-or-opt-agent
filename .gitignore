@@ -1,5 +1,6 @@
-﻿__pycache__/
-*.pyc.n.pytest_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
 .env
-results/
-
+# 注意：不忽略 results/ —— metrics.json / metrics.md 是简历数字的唯一证据产物，
+# 必须随代码入库，否则"可复现"只是一句空话（可由 python -m eval.run_eval 重生成对照）。
