@@ -126,9 +126,11 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
     onums = extract_numbers(text)
 
     # ---- 1. 幻觉数：模型里有、原文里没有的数（只查系数与 rhs，界允许推导）
-    coeff_rhs = list(spec.objective.values())
+    # 1.0 豁免：把"甲产量至少4件"写成 1·甲>=4 时，系数 1 是**建模补出来的单位系数**，
+    # 原文里当然找不到。早期没豁免，100 题正确模型误报 13%（全是 demand 族的 >=1.0 系数）。
+    coeff_rhs = [n for n in spec.objective.values() if abs(n - 1.0) > 1e-9]
     for cs in spec.constraints:
-        coeff_rhs.extend(cs.coefficients.values())
+        coeff_rhs.extend(n for n in cs.coefficients.values() if abs(n - 1.0) > 1e-9)
         coeff_rhs.append(cs.rhs)
     phantoms = [n for n in coeff_rhs if n != 0.0 and not _explained(n, onums)]
     if phantoms:
@@ -146,6 +148,10 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
             {"dropped": sorted(set(dropped))}))
 
     # ---- 3. 方向对齐：按 rhs 定位原文句，比对 sense
+    # 分级原则（这一条是被误报"教"出来的）：
+    #   <= <-> >=  互相反转 => 可行域天差地别，必然是错 —— blocking
+    #   >= <-> ==  => "恰好满足/产销平衡"是合法建模选择，只是收紧 —— warning
+    # 早期没做分级，100 题正确模型误报 8%，全部来自运输题的"D点需要40吨"被硬映射成 >=。
     checked = 0
     for cs in spec.constraints:
         sent = _locate(text, cs.rhs)
@@ -153,13 +159,18 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
             continue
         checked += 1
         for expect, hints in DIRECTION_HINTS:
-            if any(h in sent for h in hints) and cs.sense != expect:
-                rep.issues.append(Issue(
-                    "GROUNDING_SENSE_MISMATCH", SEV_BLOCKING,
-                    f"约束 {cs.name} 方向可疑：原文『{sent.strip()[:40]}…』含『"
-                    f"{next(h for h in hints if h in sent)}』应为 {expect}，模型写的是 {cs.sense}",
-                    {"constraint": cs.name, "model_sense": cs.sense, "expected": expect, "sentence": sent.strip()}))
-                break
+            hit = next((h for h in hints if h in sent), None)
+            if not hit or cs.sense == expect:
+                continue
+            reversal = {("<=", ">="), (">=", "<=")}
+            hard = frozenset((cs.sense, expect)) in reversal
+            rep.issues.append(Issue(
+                "GROUNDING_SENSE_MISMATCH", SEV_BLOCKING if hard else SEV_WARNING,
+                f"约束 {cs.name} 方向可疑：原文『{sent.strip()[:40]}…』含『{hit}』宜为 {expect}，"
+                f"模型写的是 {cs.sense}" + ("" if hard else "（等式收紧，可能是有意为之）"),
+                {"constraint": cs.name, "model_sense": cs.sense, "expected": expect,
+                 "reversal": hard, "sentence": sent.strip()}))
+            break
     rep.matched["sense_checked"] = checked
 
     # ---- 4. 离散性守恒：原文有离散量词，变量却是 continuous 且看起来是计数

@@ -134,7 +134,9 @@ def _find_constraints(t: str, acts: list[str]) -> tuple[list[ConstraintSpec], li
         window = t[m.end(): m.end() + 260]
         coeffs: dict[str, float] = {}
         for a in acts:
-            am = re.search(f"每[{U}]{{0,3}}{a}[消耗用需]{NUM}", window)
+            # 耗量动词必须是**多字**候选：题干写"每件甲消耗5"，而 [消耗用需] 只吃一个字，
+            # 匹配到"消"后要求紧跟数字就撞上"耗" —— 整个资源族因此全军覆没（评测集 45 题实测抓到）。
+            am = re.search(f"每[{U}]{{0,3}}{a}(?:消耗|耗用|耗|用|需){NUM}", window)
             if am:
                 coeffs[a] = float(am.group(1))
         if not coeffs:
