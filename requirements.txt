@@ -1,0 +1,12 @@
+# 本项目实测通过的版本（README §一 的所有数字都在这一组版本上跑出来的）
+#   Python 3.12.10
+#
+# 为什么钉版本而不是 "latest"：
+#   PuLP 4.x 是 Rust 重写，位置参数 API 破坏性变更，LpVariable/LpProblem 构造方式变了，
+#   builder.py 会在建模型时直接崩。所以 **pulp>=3.3.2,<4** 是硬约束，不是风格问题。
+#   HiGHS 走 highspy；不可用时 builder 按 SOLVER_CHAIN 退回 PULP_CBC_CMD（pulp 自带），
+#   所以没装 highspy 也能跑分，只是延迟数字会变。
+pulp>=3.3.2,<4
+highspy>=1.15
+gradio>=6.0,<7
+pytest>=8.0

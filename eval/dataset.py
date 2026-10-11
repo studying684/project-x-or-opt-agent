@@ -198,9 +198,10 @@ def gen_transport(rng: random.Random, idx: int) -> Item | None:
               "rhs": float(supply[s]), "description": f"{s} 产地供给"} for s in sup]
             + [{"name": f"dem_{d}", "coefficients": {f"{s}{d}": 1.0 for s in sup}, "sense": "==",
                 "rhs": float(demand[d]), "description": f"{d} 销地需求"} for d in dem])
-    text = (f"公司有 {('、'.join(sup))} 两个仓库，要往 {('、'.join(dem))} 三个销售点调货。"
+    # 两个分支都**不带**句号收尾：下一行统一补 "。"，否则题干出现"调货。。"
+    text = (f"公司有 {('、'.join(sup))} 两个仓库，要往 {('、'.join(dem))} 三个销售点调货"
             if len(dem) == 3 else
-            f"公司有 {('、'.join(sup))} 两个仓库，要往 {('、'.join(dem))} 两个销售点调货。")
+            f"公司有 {('、'.join(sup))} 两个仓库，要往 {('、'.join(dem))} 两个销售点调货")
     text += "。" + "。".join(f"{s}仓可发出{supply[s]}吨" for s in sup) + "。"
     text += "。".join(f"{d}点需要{demand[d]}吨" for d in dem) + "。"
     text += "单位运费：" + "，".join(f"从{s}到{d}每{cost[(s,d)]}元" for s in sup for d in dem) + "。求总运费最小。"
