@@ -231,24 +231,27 @@ def check_grounding(spec: ProblemSpec, text: str) -> GroundingReport:
     # （例如"维生素2克"这类不带活动主语的从句，无法定位归属，就不判）。
     var_names = [v.name for v in spec.variables]
     owners = _num_owners(text, var_names)
-    pairs: list[tuple[str, float]] = list(spec.objective.items())
+    # 带**位置**标签：修复方需要知道这个系数属于哪条约束，才能在同一条约束内重排归属。
+    # 早期只记了 var/coef，repair 拿到 issue 却不知道改哪儿，白报一次警。
+    pairs: list[tuple[str, float, str]] = [(k, val, "objective") for k, val in spec.objective.items()]
     for cs in spec.constraints:
-        pairs.extend(cs.coefficients.items())
+        pairs.extend((k, val, cs.name) for k, val in cs.coefficients.items())
     anchor_checked, anchor_seen = 0, set()
-    for vn, num in pairs:
-        if abs(num - 1.0) <= 1e-9 or num == 0.0 or (vn, num) in anchor_seen:
+    for vn, num, where in pairs:
+        if abs(num - 1.0) <= 1e-9 or num == 0.0 or (vn, num, where) in anchor_seen:
             continue
         cand = owners.get(num)
         if not cand:
             continue          # 原文没把这个数绑给任何活动，无法定位归属 -> 不判
-        anchor_seen.add((vn, num))
+        anchor_seen.add((vn, num, where))
         anchor_checked += 1
         if vn in cand:
             continue          # 该数确实可能属于本活动
         rep.issues.append(Issue(
             "GROUNDING_COEFF_ANCHOR_MISMATCH", SEV_BLOCKING,
             f"系数 {num} 挂在 {vn} 上，但原文里带 {num} 的句子说的是 {sorted(cand)}（疑似系数张冠李戴）",
-            {"var": vn, "coef": num, "text_says": sorted(cand),
+            {"var": vn, "coef": num, "constraint": None if where == "objective" else where,
+             "where": where, "text_says": sorted(cand),
              "sentences": [f.strip() for f in _fragments_with(text, num)][:3]}))
     rep.matched["anchor_checked"] = anchor_checked
     rep.matched["anchor_grounded"] = len(anchor_seen)

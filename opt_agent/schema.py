@@ -133,7 +133,16 @@ class ProblemSpec:
             raise ValueError(f"重复约束名 {dup}")
 
     # ------------------------------------------------------------ 序列化
+    def variable(self, name: str) -> VarSpec | None:
+        for v in self.variables:
+            if v.name == name:
+                return v
+        return None
+
     def to_dict(self) -> dict[str, Any]:
+        # objective / coefficients 必须**拷出去**：原样返回活引用，会让调用方
+        # 以为拿到的是快照、实际改的是模型本体（评测 harness 就因此把参考模型改脏，
+        # 25 条注入被误记为 schema 拦截，拦截率虚高 —— 见 4e87af1）。
         return {
             "name": self.name,
             "sense": self.sense,
@@ -141,9 +150,9 @@ class ProblemSpec:
                 {"name": v.name, "type": v.type, "lower": v.lower, "upper": v.upper, "description": v.description}
                 for v in self.variables
             ],
-            "objective": self.objective,
+            "objective": dict(self.objective),
             "constraints": [
-                {"name": c.name, "coefficients": c.coefficients, "sense": c.sense, "rhs": c.rhs,
+                {"name": c.name, "coefficients": dict(c.coefficients), "sense": c.sense, "rhs": c.rhs,
                  "description": c.description}
                 for c in self.constraints
             ],

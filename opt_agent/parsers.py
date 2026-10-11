@@ -71,8 +71,14 @@ LLM_SYSTEM_PROMPT = """你是运筹建模引擎。把用户的中文优化问题
 
 
 def parse_llm(text: str, *, model: str | None = None, base_url: str | None = None,
-              api_key: str | None = None, timeout: int = 60) -> ParseResult:
-    """OpenAI 兼容 /chat/completions 调用。未配置端点时明确报"不可用"，不假装成功。"""
+              api_key: str | None = None, timeout: int = 60,
+              feedback: list[str] | None = None) -> ParseResult:
+    """OpenAI 兼容 /chat/completions 调用。未配置端点时明确报"不可用"，不假装成功。
+
+    feedback：ReAct 自修正环把上一轮校验层/忠实性层的具体意见带回来。
+    带上之后 prompt 明确只要求"改这几处、其余不动"——不加这句约束，
+    模型会顺手把本来正确的部分也重写一遍（实测这类"越修越坏"是 ReAct 环的主要风险）。
+    """
     import time
     base = (base_url or os.environ.get("OPT_LLM_BASE_URL", "")).rstrip("/")
     key = api_key or os.environ.get("OPT_LLM_API_KEY", "")
@@ -84,9 +90,13 @@ def parse_llm(text: str, *, model: str | None = None, base_url: str | None = Non
         url = base if base.endswith("/chat/completions") else f"{base}/chat/completions"
     else:
         url = f"{base}/v1/chat/completions"
+    user = text
+    if feedback:
+        user += ("\n\n上一次建模被校验层拦下，具体问题如下。只修这些问题，"
+                 "与问题无关的变量、系数、约束一律保持原样：\n- " + "\n- ".join(feedback))
     body = {
         "model": mdl,
-        "messages": [{"role": "system", "content": LLM_SYSTEM_PROMPT}, {"role": "user", "content": text}],
+        "messages": [{"role": "system", "content": LLM_SYSTEM_PROMPT}, {"role": "user", "content": user}],
         "temperature": 0,
     }
     headers = {"Content-Type": "application/json"}

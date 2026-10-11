@@ -20,6 +20,10 @@
 3. **校验拦截率** = 错误注入 harness 中被报警的畸形模型 / 注入总数，**按错误类型分列**，
    并附**误报率**（对正确模型报警的比例 —— 拦得越多但误报也高是耍流氓）。
 4. **端到端延迟** = 解析→校验→求解→忠实性 全链路单题耗时，报 P50/P95/最大值。
+5. **错误自恢复率** = 在被硬拦下的注入里，⑤修复环把模型**修回参考最优值**的比例。
+   口径刻意收紧：分母只含"已被硬拦"的样本（拦都拦不住谈不上修），判据是修复后
+   重新求解的目标值与 ref_optimum 相符，不是"跑通没报错"。
+   漏检样本不进分母，但报告里单独点出——连报警都没有，是更严重的失效。
 """
 
 from __future__ import annotations
@@ -34,7 +38,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from opt_agent.builder import solve                     # noqa: E402
+from opt_agent.agent import repair                        # noqa: E402
+from opt_agent.builder import solve                       # noqa: E402
 from opt_agent.grounding import check_grounding          # noqa: E402
 from opt_agent.parsers import parse_llm                  # noqa: E402
 from opt_agent.rule_parser import parse_rule             # noqa: E402
@@ -187,6 +192,29 @@ def mutate(ref: ProblemSpec, kind: str, rng_seed: int) -> tuple[ProblemSpec | No
     return spec, changed
 
 
+def attempt_repair(spec: ProblemSpec, text: str, max_rounds: int = 3):
+    """⑤修复环：报警→定点修→重解，直到没有 blocking 或修不动为止。
+
+    返回 (最后一次求解结果, 用掉的轮次, 动作轨迹)。与 run_agent 的区别是这里
+    **不从解析重来**：harness 要给的是"给定这个坏模型，能不能修回去"的纯修复能力，
+    把解析重新跑一遍会把两层能力混成一个数字。
+    """
+    traj: list[list[str]] = []
+    res = solve(spec)
+    r = 0
+    for r in range(max_rounds):
+        v, g = validate(spec, res), check_grounding(spec, text)
+        blocking = list(v.blocking_codes) + [i.code for i in g.issues if i.severity == "blocking"]
+        if not blocking:
+            break
+        acts = repair(spec, text, v, g)
+        if not acts:
+            break
+        traj.append(acts)
+        res = solve(spec)
+    return res, r, traj
+
+
 def eval_injection(items, limit_per_type: int = 25, seed: int = 7) -> tuple[list[dict], dict]:
     """对每题的参考模型逐类注入错误，跑校验层，统计拦截/告警/漏检 + 正确模型的误报。"""
     recs, fp = [], {"n": 0, "flagged_blocking": 0, "flagged_warning": 0}
@@ -225,17 +253,31 @@ def eval_injection(items, limit_per_type: int = 25, seed: int = 7) -> tuple[list
             warning = [i.code for i in v.issues if i.severity == "warning"] + \
                       [i.code for i in gg.issues if i.severity == "warning"]
             outcome = "caught" if blocking else ("warned" if warning else "missed")
-            recs.append({"id": it.id, "family": it.family, "mut": kind, "outcome": outcome,
-                         "layer": "validator" if v.blocking_codes else ("grounding" if blocking else "solver"),
-                         "codes": blocking + warning})
+            rec = {"id": it.id, "family": it.family, "mut": kind, "outcome": outcome,
+                   "layer": "validator" if v.blocking_codes else ("grounding" if blocking else "solver"),
+                   "codes": blocking + warning}
+            # ---- 只有被硬拦下的样本才进"自恢复"分母；漏检的连报警都没有，无从修起
+            if outcome == "caught":
+                rres, rrounds, traj = attempt_repair(spec, it.text)
+                rec["repair_rounds"] = rrounds
+                rec["repaired_clean"] = not rres.error
+                rec["recovered"] = bool(rres.ok and it.ref_optimum is not None
+                                        and _obj_close(rres.objective_value, it.ref_optimum))
+                rec["repair_actions"] = [a for step in traj for a in step][:4]
+            recs.append(rec)
     by_type: dict[str, dict] = {}
     for r in recs:
-        d = by_type.setdefault(r["mut"], {"n": 0, "caught": 0, "warned": 0, "missed": 0})
+        d = by_type.setdefault(r["mut"], {"n": 0, "caught": 0, "warned": 0, "missed": 0,
+                                          "可修样本": 0, "自恢复": 0})
         d["n"] += 1
         d[r["outcome"]] += 1
+        if "recovered" in r:            # schema 层拒收的样本没有 spec，修不了，不进分母
+            d["可修样本"] += 1
+            d["自恢复"] += int(r["recovered"])
     summary = {k: {**v, "硬拦截率_pct": round(100.0 * v["caught"] / max(1, v["n"]), 1),
                    "拦或警率_pct": round(100.0 * (v["caught"] + v["warned"]) / max(1, v["n"]), 1),
                    "漏检率_pct": round(100.0 * v["missed"] / max(1, v["n"]), 1),
+                   "自恢复率_pct": round(100.0 * v["自恢复"] / max(1, v["可修样本"]), 1),
                    "说明": MUTATORS[k]}
                for k, v in by_type.items()}
     total = len(recs)
@@ -245,6 +287,12 @@ def eval_injection(items, limit_per_type: int = 25, seed: int = 7) -> tuple[list
                "漏检": sum(1 for r in recs if r["outcome"] == "missed"),
                "硬拦截率_pct": round(100.0 * sum(1 for r in recs if r["outcome"] == "caught") / max(1, total), 1),
                "拦或警率_pct": round(100.0 * sum(1 for r in recs if r["outcome"] != "missed") / max(1, total), 1),
+               "可修样本": sum(1 for r in recs if "recovered" in r),
+               "自恢复": sum(1 for r in recs if r.get("recovered")),
+               "自恢复率_pct": round(100.0 * sum(1 for r in recs if r.get("recovered"))
+                                    / max(1, sum(1 for r in recs if "recovered" in r)), 1),
+               "平均修复轮次": round(statistics.mean([r["repair_rounds"] + 1 for r in recs
+                                                    if "repair_rounds" in r]), 2),
                "正确模型误报数": fp["n"],
                "正确模型误报_blocking": fp["flagged_blocking"],
                "正确模型误报率_pct": round(100.0 * fp["flagged_blocking"] / max(1, fp["n"]), 1),
