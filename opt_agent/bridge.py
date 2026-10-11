@@ -79,9 +79,33 @@ def _client() -> Any:
     return cdp_client
 
 
+#: 客户端**正在进行**的标记。注意不收"深度思考" —— 那是思考区的常驻折叠头，
+#: 答完了也还在页面上，拿它当标记会把每一发都拖到超时。
+_THINK_MARKERS = ("正在思考", "思考中", "生成中")
+
+
+def _harvest(cc) -> tuple[list[str], str]:
+    """读 markdown 块 + 整页文本（后者用来看"还在想"的标记）。"""
+    cdp, _ = cc.connect_app(APP)
+    try:
+        blocks = json.loads(cc.js(cdp, _ANSWER_JS) or "[]")
+        body = str(cc.js(cdp, "document.body.innerText") or "")
+    finally:
+        cdp.close()
+    return blocks, body
+
+
 def ask(prompt: str, *, wait: float = 150.0, poll: float = 3.0,
-        new_task: bool = True) -> tuple[int, str, str]:
-    """一发：点新任务 → 注入并发送 → 读 DOM 取正文。返回 (桥返回码, 正文, 桥日志)。"""
+        new_task: bool = True, extra_wait: float = 90.0) -> tuple[int, str, str]:
+    """一发：点新任务 → 注入并发送 → 读 DOM 取正文。返回 (桥返回码, 正文, 桥日志)。
+
+    cmd_ask 的完成判据是"document.body.innerText 长度连续几轮不变"，
+    而**思考阶段正文不新增字符、长度也是不变的** —— 实测 kp-003 就是这么栽的：
+    页面停在「正在思考… 22.8s」时桥判定"答完了"，我抓到一个空 markdown 块，
+    于是把一次基础设施竞态记成了模型失分。
+    所以这里再补一轮判据：正文非空 + 页面上没有进行中标记 + 看起来是完整的 JSON
+    （以 } 收尾）才算拿到；拿不到就继续等到 extra_wait。
+    """
     cc = _client()
     log = io.StringIO()
     with contextlib.redirect_stdout(log):
@@ -89,16 +113,27 @@ def ask(prompt: str, *, wait: float = 150.0, poll: float = 3.0,
             cc.cmd_clickxy(APP, *NEW_TASK_XY)
             time.sleep(1.5)
         rc = cc.cmd_ask(APP, prompt, wait=wait, poll=poll)
-        blocks: list[str] = []
-        try:
-            cdp, _ = cc.connect_app(APP)
+        answer = ""
+        deadline = time.time() + extra_wait
+        while True:
             try:
-                blocks = json.loads(cc.js(cdp, _ANSWER_JS) or "[]")
-            finally:
-                cdp.close()
-        except Exception as exc:  # 桥断了也要把这一发的状态带回去，不能抛
-            log.write(f"\n[answer-read failed] {type(exc).__name__}: {exc}\n")
-    return rc, (blocks[-1] if blocks else ""), log.getvalue()
+                blocks, body = _harvest(cc)
+                answer = blocks[-1] if blocks else ""
+            except Exception as exc:  # 桥断了也要把这一发的状态带回去，不能抛
+                log.write(f"\n[answer-read failed] {type(exc).__name__}: {exc}\n")
+                answer = ""
+                break
+            busy = any(m in body for m in _THINK_MARKERS)
+            tail = answer.rstrip()
+            complete = bool(tail) and tail.endswith("}") and "{" in tail
+            if not busy and (complete or time.time() >= deadline):
+                break
+            if time.time() >= deadline:
+                log.write(f"\n[harvest timeout] busy={busy} len={len(answer)} "
+                          f"tail={tail[-40:]!r}\n")
+                break
+            time.sleep(poll)
+    return rc, answer, log.getvalue()
 
 
 def parse_bridge(text: str, *, item_id: str | None = None, feedback: list[str] | None = None,
